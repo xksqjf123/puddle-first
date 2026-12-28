@@ -1,0 +1,3 @@
+/* The main comparison again with a quarter of the time step.  node study/fine.js PART OF */
+const F = require('../flood.js'), T = require('../towns.js'), { rows } = require('./summary.json'), [part, of] = process.argv.slice(2).map(Number), rain = F.storm(80, 60);
+rows.forEach((r, k) => { if (k % of !== part) return; const m = T.town(r.seed), go = c => F.harm(F.homes(m, F.run(m, { rain, until: 4500, cleared: c, pace: 0.15 }))).depth, none = go([]), all = go(m.drains.map((_, i) => i)); const out = { seed: r.seed }; for (const q of ['dirtiest', 'ordinaryRain', 'searched']) out[q] = 100 * (none - go(r[q][2])) / (none - all); console.log(JSON.stringify(out)); });

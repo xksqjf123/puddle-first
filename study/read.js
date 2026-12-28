@@ -1,0 +1,2 @@
+const r = require('fs').readFileSync(0, 'utf8').trim().split('\n').filter(s => s.endsWith('}')).map(JSON.parse);
+for (const c of new Set(r.map(x => x.cond))) { const q = r.filter(x => x.cond === c); console.log(c, 'n', q.length, ...['random', 'dirtiest', 'lowest', 'puddle', 'pastPuddle', 'veryPoorMemory'].map(k => `${k} ${(q.reduce((s, x) => s + x[k], 0) / q.length).toFixed(0)} (<50: ${q.filter(x => x[k] < 50).length})`)); }
